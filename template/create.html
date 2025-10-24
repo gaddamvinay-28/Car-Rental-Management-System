@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+    <style>
+        .title {
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #004d40;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .content {
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            background: white;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .submit {
+            padding: 10px;
+            background: #004d40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit:hover {
+            background: #00695c;
+        }
+    </style>
+    <div class="container">
+        <h2>Create Profile</h2>
+        <div class="content">
+            {% if profile %}
+            <div >
+                <p >Full Name:{{profile.Full_Name}}</p>
+
+                <p for="contact">Contact Number:{{profile.Number}}</p>
+                
+                <p for="address">Address:{{profile.Address}}</p>
+                
+                <p for="license">Driver's License Number:{{profile.driving_L_No}}</p>
+            </div>
+            {% else %}
+            <form action="{% url 'profile' %}" method="post" encypt="multiform/data">
+                {% csrf_token %}
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" required>
+                
+                <label for="contact">Contact Number:</label>
+                <input type="text" id="contact" name="contact" required>
+                
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address" required>
+                
+                <label for="license">Driver's License Number:</label>
+                <input type="text" id="license" name="license" required>
+                <button type="submit" class="submit">submit</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+{% endblock  %}

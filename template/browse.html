@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+    <style>
+        .title {
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #004d40;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .content {
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            background: white;
+        }
+
+        div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        p {
+            margin-bottom: 5px;
+        }
+    </style>
+    <div class="container">
+        <h2> Available Cars</h2>
+        <div class="content">
+            {% if Available %}
+            {% for car in Available%}
+            <div>
+                <p><b>Company Name and Model:</b>{{car.car}}  | {{car.car_model}}</p>
+                <p><b>Year of Manufacture:</b>{{car.year}}</p>
+                <p><b>Daily Rental Price:</b>{{car.price}}</p>
+                <p><b>car No.</b>{{car.car_No}}</p>
+                <p><b>Seater:</b>{{car.seater}}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div>
+            <p> no cars </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock  %}

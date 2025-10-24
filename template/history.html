@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+    <style>
+        .title {
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1em;
+            color: #004d40;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .content {
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            background: white;
+        }
+
+        section {
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: #00695c;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+    </style>
+    <div class="container">
+        {% if History %}
+        {% for booking in History %}
+        <div class="content">
+            <div style=''>
+                <section>
+                    <h3>Booking Reference Number</h3>
+                    <p>{{booking.id}}</p>
+                </section>
+                <section>
+                    <h3>Estimation Cost</h3>
+                    <p>{{booking.pay_info}}</p>
+                </section>
+                <section>
+                    <h3>seater</h3>
+                    <p>{{booking.seater}}</p>
+                </section>
+                <section>
+                    <h3>Pickup and Drop-off Locations</h3>
+                    <p><b>Pickup:</b> {{booking.pickup_location}} - <b>Drop-off:</b> {{booking.drop_location}}</p>
+                </section>
+                <section>
+                    <h3>Status</h3>
+                    <p>{{booking.status}}</p>
+                </section>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No bookings</p>
+        {% endif %}
+    </div>
+{% endblock  %}

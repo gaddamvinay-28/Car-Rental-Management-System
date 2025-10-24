@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <div class="intro">
+        <h1>Car Rental Management</h1>
+        <img src="{% static 'images/Rent-Car.jpg' %}" height="500" width="80%">
+    </div>
+    <style>
+        .intro {
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 56px;
+            color: black;
+        }
+
+        main {
+            min-height: 100vh;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            width: auto;
+        }
+    </style>
+{% endblock %}

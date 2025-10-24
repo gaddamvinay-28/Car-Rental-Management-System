@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #444;
+        }
+
+        .title {
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2em;
+            color: #004d40;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: #004d40;
+            margin-bottom: 20px;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .form-container label {
+            font-size: 1.1em;
+            color: #333;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .form-container input,
+        .form-container select,
+        .form-container button {
+            font-size: 1em;
+            padding: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-container button {
+            background: #004d40;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .form-container button:hover {
+            background: #00695c;
+        }
+        #seat {
+            background-color: rgb(250, 243, 250);
+            color:rgb(18, 17, 17);
+        }
+        #btn {
+            padding:5px 10px;
+            font-size: medium;
+            width:110px;
+        }
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: background_0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+    {% if user.is_staff %}
+    <div class="container">
+        {% if Addcar %}
+        <div class="form-container">
+            <h3>Add New Cars</h3>
+            <form action="{% url 'addcars' %}" method="POST">
+                {% csrf_token %}
+                <label for="car-make">Car</label>
+                <input type="text" id="car-name" name="car_name" required>
+
+                <label for="car-model">Car Model</label>
+                <input type="text" id="car-model" name="car_model" required>
+                <label for="car-model">Car Number</label>
+                <input type="text" id="car-model" name="car_number" required>
+                <label for="car-year">Model Year</label>
+                <input type="number" id="car-year" name="car_year" required>
+
+                <label for="seater">seater</label>
+                <select name='seater'>
+                    <option value="" id="none" selected>Click Here</option>
+                    <option value="4-seat" id="seat">4-seater</option>
+                    <option value="7-seat" id="seat">7-seater</option>
+                </select>
+
+                <label for="car-price">Rental Price per Day</label>
+                <input type="number" id="car-price" name="car_price" required>
+
+                <button type="submit">Add Car</button>
+            </form>
+        </div>
+        {% elif Remove %}
+        <div class="form-container">
+            <h3>Remove Cars</h3>
+            <form>
+                <label for="car-id-remove"></label>
+                <table border="line" height="200" width="1000">
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>Car</th>
+                            <th>Car model</th>
+                            <th>Car No.</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for remove in Remove %}
+                        <tr>
+                            <td align="center">{{ forloop.counter }}</td>
+                            <td align="center">{{ remove.car}}</td>
+                            <td align="center">{{ remove.year}}</td>
+                            <td align="center">{{ remove.car_No}}</td>
+                            <td align="center"><button id="btn" ><a  style='color:#fff;text-decoration:none'href ="{% url 'removecar' pk=remove.id  %}">Remove Car</a></button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </form>
+        </div>
+        {% elif users %}
+        <div class="form-container">
+            <h3>Manage User Accounts</h3>
+            <table border="line" height="200" width="1000">
+                <thead>
+                    <tr>
+                        <th>S.NO</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td align="center">01</td>
+                        <td align="center">XYZ</td>
+                        <td align="center">XYZ@gmail.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% elif analys %}
+        <div class="form-container">
+            <h3>View Reports and Analytics</h3>
+            <form>
+                <label for="report-type">Report Type</label>
+                <select id="report-type" name="report-type" required>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                </select>
+
+                <button type="submit">Generate Report</button>
+            </form>
+        </div>
+        {% else %}
+        {% endif %}
+    </div>
+    {% else %}
+    {% endif %}
+{% endblock  %}

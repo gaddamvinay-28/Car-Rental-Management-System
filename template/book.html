@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+    <style>
+        .title {
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #004d40;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .content {
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            background: white;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .submit {
+            padding: 10px;
+            background: #004d40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit:hover {
+            background: #00695c;
+        }
+    </style>
+    <div class="container">
+        <div class="content">
+            <p>To book a car, please provide the following details:</p>
+            <form action="{% url 'bookcar' %}" method='post'>
+                {% csrf_token %}
+                <label for="rental-period-start">Rental Period Start Date:</label>
+                <input type="date" id="rental-period-start" name="period_start" required>
+                
+                <label for="rental-period-end">Rental Period End Date:</label>
+                <input type="date" id="rental-period-end" name="period_end" required>
+                
+                <label for="pickup-location">Pickup Location:</label>
+                <input type="text" id="pickup-location" name="pickup_location" required>
+                
+                <label for="dropoff-location">Drop-off Location:</label>
+                <input type="text" id="dropoff-location" name="location" required>
+                <label for="seater">seater</label>
+                <select name='seater' required>
+                    <option value="" id="none" selected>Click Here</option>
+                    <option value="4-seat" id="seat">4-seater</option>
+                    <option value="7-seat" id="seat">7-seater</option>
+                </select>
+                <label for="dropoff-location">Car info:</label>
+                <input type="text" id="dropoff-location" placeholder='if prefferd any car from list'name="car_info">
+                <label for="payment-info">Payment Information:</label>
+                <input type="text" id="payment-info" name="payment_info" placeholder='Your amount payable' required  >
+
+                <button type="submit" class="submit">Book Car</button>
+            </form>
+        </div>
+    </div>
+{% endblock  %}

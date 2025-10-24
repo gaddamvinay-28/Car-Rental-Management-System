@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Car Rental Management{% endblock %}</title>
+    <style>
+        body, h1 {
+            margin: 0;
+            padding: 0;
+            background:linear-gradient(to left,#FF454D,#FF666D,#FF878D,#FFA2A2);
+        }
+
+        header {
+            background: linear-gradient(to right, #CC0033, #99FFCC, #FF66CC);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            position:fixed;
+            width:100%; 
+            margin-top:0px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-family: 'Sriracha', cursive;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .navbar {
+            text-align: center;
+        }
+
+        nav a {
+            margin-right: 50px;
+            text-decoration: none;
+            color: black;
+            font-size: 17px;
+            font-weight: bolder;
+        }
+
+        button {
+            border: transparent;
+            background-color: transparent;
+        }
+
+        button:hover {
+            color: white;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Car Rental Management</a>
+        <div>
+            <nav class="navbar">
+                <button>
+                    <a href="{% url 'home' %}">Home</a>
+                </button>
+                {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                <button>
+                    <a href="{% url 'addcars' %}">Add Cars</a>
+                </button>
+                <button>
+                    <a href="{% url 'removecars' %}">Remove Cars</a>
+                </button>
+                <button>
+                    <a href="{% url 'analyscars' %}">View Reports</a>
+                </button>
+                {% else %}
+                <button>
+                    <a href="{% url 'profile' %}">Profile</a>
+                </button>
+                <button>
+                    <a href="{% url 'cars_search' %}">Available Cars</a>
+                </button>
+                <button>
+                    <a href="{% url 'bookcar' %}">Book a Car</a>
+                </button>
+                <button>
+                    <a href="{% url 'bookhistory' %}">History</a>
+                </button>
+                {% endif %}
+                <button>
+                    <a href="{% url 'logout' %}">Logout</a>
+                </button>
+                {% else %}
+                <button>
+                    <a href="{% url 'login' %}">Login</a>
+                </button>
+                <button>
+                    <a href="{% url 'register' %}">Register</a>
+                </button>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main style="padding-top:60px">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
